@@ -279,6 +279,13 @@ curl portal-psi-weld.vercel.app                          → 200
 curl ciai-llm-leakage-prevention.vercel.app              → 200
 ```
 
+**Push and deploy**
+
+- Commit `5aa768d` pushed to `main`; Pages run `51292185021` completed success.
+- Live checks: `https://vasanthsaravanan.me` returned HTTP 200 and the prerendered
+  HTML contained `binsight`, `ciai-llm-leakage-prevention` and both demo URLs.
+- Rollback: `git revert 5aa768d && git push origin main`. Never force-push `main`.
+
 ### 2026-11-25 — Ledger and pi-subagent-cascade
 
 **Commits:** `235b9be` feat(projects): add Ledger and pi-subagent-cascade; followed by
