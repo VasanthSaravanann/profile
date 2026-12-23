@@ -226,6 +226,59 @@ Derived from the commit log; useful before touching deployment.
 
 ## Update log
 
+### 2026-12-23 — binsight and ciai-llm-leakage-prevention
+
+**Sources fetched** (shallow clones into `/tmp/profile-repos-check`, reference only):
+
+```text
+github.com/VasanthSaravanann/binsight                    pushed 2026-12-22
+github.com/VasanthSaravanann/ciai-llm-leakage-prevention pushed 2026-11-03
+```
+
+**What was verified in the sources**
+
+- **binsight** — Python pipeline joining a Fulcrum building/bin audit form and
+  two SurveyMonkey collectors, 62 seeded buildings (31 Melbourne, 31 Sydney),
+  223 clean bin records, 274 survey responses (261 linked), 11 quality rules
+  catching 46/46 seeded defects with zero false alarms, a shared `metrics.json`
+  fingerprint, Excel PivotTable workbook, council brief PDF, and a 3-tab static
+  portal. Live portal `https://portal-psi-weld.vercel.app` returned HTTP 200.
+- **ciai-llm-leakage-prevention** — FastAPI control plane (`/detect`, `/log`,
+  `/health`), regex + Microsoft Presidio detection with evasion-resistant
+  normalization for PII, secrets and India-specific IDs (Aadhaar, PAN, GST),
+  audit logging with optional KMS envelope encryption, mitmproxy addon,
+  Docker/Helm staging, 45-point security audit and the LDOT dashboard. Live
+  dashboard `https://ciai-llm-leakage-prevention.vercel.app` returned HTTP 200.
+
+**Changes made**
+
+- Added `binsight` as project 01, role `Data · Quality Engineering`, tags
+  `Python, Data QA, Excel PivotTables, Fulcrum, Static Portal`,
+  `demo: https://portal-psi-weld.vercel.app`.
+- Added `ciai-llm-leakage-prevention` as project 02, role `Security · LLM
+  Privacy`, tags `Python, FastAPI, Presidio, PII · Secrets, Security Audit`,
+  `demo: https://ciai-llm-leakage-prevention.vercel.app`.
+- Everything else in `Projects.tsx`, `CNAME`, `vite.config.ts`, the Pages
+  workflow, metadata and section numbering is unchanged; production setup
+  retained as-is.
+- Not added: private repos (`tollbooth`, `registry-floor`,
+  `threat-model-knowledge`, `pausentry`, `ChartSnap.io`, `1st_microsaas`) have
+  no public link; `aeroedge-edge-monitoring` and `lil-agents-crossplatform`
+  (May 2026) were left unselected as older/non-recent.
+
+**Verification evidence**
+
+```text
+npx prettier --write src/components/portfolio/Projects.tsx → formatted
+npx eslint src/components/portfolio/Projects.tsx         → exit 0
+npx tsc --noEmit                                         → exit 0
+npm run build    → Prerendered 1 pages: /, 404.html written
+grep -c binsight                dist/client/index.html  → 1
+grep -c ciai-llm-leakage-prevention dist/client/index.html → 1
+curl portal-psi-weld.vercel.app                          → 200
+curl ciai-llm-leakage-prevention.vercel.app              → 200
+```
+
 ### 2026-11-25 — Ledger and pi-subagent-cascade
 
 **Commits:** `235b9be` feat(projects): add Ledger and pi-subagent-cascade; followed by

@@ -13,6 +13,32 @@ type Project = {
 
 const projects: Project[] = [
   {
+    name: "binsight",
+    role: "Data · Quality Engineering",
+    year: "2026",
+    blurb:
+      "A QA-first waste-audit pipeline that joins Fulcrum building inspections and SurveyMonkey resident responses into Excel workbooks, a PivotTable workbook, a one-page council brief and a three-tab static portal — 62 Sydney and Melbourne buildings, 223 bin records and 274 survey responses generated from fixed seeds. Eleven quality rules caught 46 of 46 seeded defects with zero false alarms, and every artifact renders from one fingerprinted metrics.json that a verification script and CI refuse to ship out of sync.",
+    tags: [
+      "Python",
+      "Data QA",
+      "Excel PivotTables",
+      "Fulcrum",
+      "Static Portal",
+    ],
+    repo: "https://github.com/VasanthSaravanann/binsight",
+    demo: "https://portal-psi-weld.vercel.app",
+  },
+  {
+    name: "ciai-llm-leakage-prevention",
+    role: "Security · LLM Privacy",
+    year: "2026",
+    blurb:
+      "An LLM data-leakage prevention layer: a FastAPI control plane with a regex-plus-Presidio detection engine normalises evasion attempts before scanning for PII, secrets and India-specific IDs, then redacts or blocks prompts and writes tamper-evident audit logs with optional KMS envelope encryption. Ships a mitmproxy interceptor, a Docker staging stack and the LDOT dashboard, backed by a 45-point security audit covering homoglyphs, encoding tricks and prompt injection.",
+    tags: ["Python", "FastAPI", "Presidio", "PII · Secrets", "Security Audit"],
+    repo: "https://github.com/VasanthSaravanann/ciai-llm-leakage-prevention",
+    demo: "https://ciai-llm-leakage-prevention.vercel.app",
+  },
+  {
     name: "Ledger",
     role: "Systems · Governance",
     year: "2026",
